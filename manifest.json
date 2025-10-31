@@ -1,0 +1,69 @@
+{
+  "manifest_version": 3,
+  "name": "PrivacyScribe",
+  "description": "Privacy-first writing assistant using on-device Chrome AI APIs for professionals handling sensitive content.",
+  "version": "0.1.0",
+  "minimum_chrome_version": "130",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "contextMenus",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "https://docs.google.com/*",
+    "https://mail.google.com/*",
+    "https://*.outlook.office.com/*",
+    "https://*.microsoft.com/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "PrivacyScribe"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mail.google.com/*",
+        "https://docs.google.com/*",
+        "https://*.googleusercontent.com/*",
+        "https://*.office.com/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content/content-script.js"
+      ],
+      "css": [
+        "ui/styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "content/injected-ui.js",
+        "ui/styles.css",
+        "ui/*.js",
+        "utils/*.js",
+        "ai/*.js",
+        "templates/*.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}

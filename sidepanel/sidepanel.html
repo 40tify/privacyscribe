@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>PrivacyScribe Control Panel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="sidepanel.css">
+  </head>
+  <body>
+    <header class="ps-panel-header">
+      <div>
+        <h1>PrivacyScribe</h1>
+        <p class="ps-subtitle">On-device writing assistant controls</p>
+      </div>
+      <span class="ps-badge">🔒 On-Device</span>
+    </header>
+
+    <main>
+      <section class="ps-card" aria-labelledby="mode-heading">
+        <div class="ps-card-header">
+          <h2 id="mode-heading">Professional Mode</h2>
+          <p>Select the workflows tailored to your domain.</p>
+        </div>
+        <div class="ps-segmented" role="radiogroup" aria-label="Professional Mode">
+          <button data-mode="general" role="radio" aria-checked="true">General</button>
+          <button data-mode="healthcare" role="radio" aria-checked="false">Healthcare</button>
+          <button data-mode="legal" role="radio" aria-checked="false">Legal</button>
+          <button data-mode="education" role="radio" aria-checked="false">Education</button>
+        </div>
+      </section>
+
+      <section class="ps-card" aria-labelledby="tone-heading">
+        <div class="ps-card-header">
+          <h2 id="tone-heading">Tone &amp; Language</h2>
+          <p>Set defaults for rewrites and translations.</p>
+        </div>
+        <label class="ps-field">
+          <span>Default tone</span>
+          <select id="tone-select">
+            <option value="professional">Professional</option>
+            <option value="formal">Formal</option>
+            <option value="empathetic">Empathetic</option>
+            <option value="concise">Concise</option>
+          </select>
+        </label>
+        <label class="ps-field">
+          <span>Preferred language</span>
+          <select id="language-select">
+            <option value="en">English</option>
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+            <option value="zh">Chinese</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="ps-card" aria-labelledby="templates-heading">
+        <div class="ps-card-header">
+          <h2 id="templates-heading">Templates</h2>
+          <p>Launch workflows optimized for your profession.</p>
+        </div>
+        <ul class="ps-template-list" id="template-list"></ul>
+      </section>
+
+      <section class="ps-card" aria-labelledby="privacy-heading">
+        <div class="ps-card-header">
+          <h2 id="privacy-heading">Privacy Controls</h2>
+          <p>Manage data retention and export preferences.</p>
+        </div>
+        <label class="ps-switch">
+          <input type="checkbox" id="stream-toggle" checked>
+          <span>Enable streaming responses</span>
+        </label>
+        <button id="export-settings" class="ps-secondary">Export settings</button>
+        <button id="import-settings" class="ps-secondary">Import settings</button>
+        <button id="reset-settings" class="ps-danger">Reset to defaults</button>
+      </section>
+    </main>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>

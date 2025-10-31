@@ -1,0 +1,24 @@
+# Build artifacts
+/dist/
+/build/
+
+# Dependency directories
+/node_modules/
+
+# Logs and reports
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local environment files
+.env
+*.local
+
+#others
+.vscode/
+.idea/  
+privacyscribe-prompt.md
